@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block titulo %}PetShop Fatec — Serviços{% endblock %}
+
+{% block conteudo %}
+
+<div class="page-header">
+    <h2>
+        <i class="bi bi-clipboard2-pulse-fill" style="color: var(--warning);"></i> Serviços Disponíveis
+    </h2>
+    <a href="{{ url_for('inserir_servico') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle me-1"></i> Novo Serviço
+    </a>
+</div>
+
+<div class="entity-grid">
+    {% for servico in servicos %}
+    <div class="entity-card">
+        <div class="entity-card-header">
+            <div class="entity-avatar entity-avatar-orange">
+                <i class="bi bi-clipboard2-pulse"></i>
+            </div>
+            <div>
+                <div class="entity-card-name">{{ servico.nome }}</div>
+                <div class="entity-card-subtitle">
+                    {% if servico.categoria == 'Higiene' %}
+                        <span class="badge badge-categoria badge-cat-higiene">{{ servico.categoria }}</span>
+                    {% elif servico.categoria == 'Estética' %}
+                        <span class="badge badge-categoria badge-cat-estetica">{{ servico.categoria }}</span>
+                    {% elif servico.categoria == 'Saúde' %}
+                        <span class="badge badge-categoria badge-cat-saude">{{ servico.categoria }}</span>
+                    {% elif servico.categoria == 'Hospedagem' %}
+                        <span class="badge badge-categoria badge-cat-hospedagem">{{ servico.categoria }}</span>
+                    {% elif servico.categoria == 'Treinamento' %}
+                        <span class="badge badge-categoria badge-cat-treinamento">{{ servico.categoria }}</span>
+                    {% else %}
+                        <span class="badge badge-categoria badge-cat-outros">{{ servico.categoria }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="entity-card-info">
+            <div class="entity-info-row">
+                <i class="bi bi-currency-dollar"></i>
+                <span class="entity-info-label">Preço</span>
+                <span class="entity-price">{{ servico.preco }}</span>
+            </div>
+            <div class="entity-info-row">
+                <i class="bi bi-clock"></i>
+                <span class="entity-info-label">Duração</span>
+                <span class="entity-duration">
+                    <i class="bi bi-stopwatch"></i> {{ servico.duracao }}
+                </span>
+            </div>
+            {% if servico.descricao %}
+            <p class="entity-description mt-2">
+                <i class="bi bi-chat-left-text me-1"></i> {{ servico.descricao }}
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="entity-card-footer">
+            <div></div>
+            <div class="entity-card-actions">
+                <a href="{{ url_for('editar_servico', id=servico.id) }}" class="btn btn-action-edit" title="Editar">
+                    <i class="bi bi-pencil me-1"></i> Editar
+                </a>
+                <a href="{{ url_for('excluir_servico', id=servico.id) }}" class="btn btn-action-delete" title="Excluir"
+                   onclick="return confirm('Tem certeza que deseja excluir o serviço &quot;{{ servico.nome }}&quot;?')">
+                    <i class="bi bi-trash3 me-1"></i> Excluir
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="record-count">
+    <i class="bi bi-info-circle"></i>
+    Total de serviços cadastrados: <strong>{{ servicos|length }}</strong>
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block titulo %}PetShop Fatec — Animais{% endblock %}
+
+{% block conteudo %}
+
+<div class="page-header">
+    <h2>
+        <i class="bi bi-heart-fill" style="color: var(--success);"></i> Animais Cadastrados
+    </h2>
+    <a href="{{ url_for('inserir_animal') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle me-1"></i> Novo Animal
+    </a>
+</div>
+
+<div class="entity-grid">
+    {% for animal in animais %}
+    <div class="entity-card">
+        <div class="entity-card-header">
+            {% if animal.foto %}
+                <img src="{{ url_for('static', filename='uploads/' + animal.foto) }}" alt="Foto" class="entity-avatar-img">
+            {% else %}
+                <div class="entity-avatar {% if animal.especie == 'Cachorro' %}entity-avatar-orange{% elif animal.especie == 'Gato' %}entity-avatar-purple{% else %}entity-avatar-green{% endif %}">
+                    {% if animal.especie == 'Cachorro' %}
+                        <i class="bi bi-heart-pulse"></i>
+                    {% elif animal.especie == 'Gato' %}
+                        <i class="bi bi-heart"></i>
+                    {% else %}
+                        <i class="bi bi-star"></i>
+                    {% endif %}
+                </div>
+            {% endif %}
+            <div>
+                <div class="entity-card-name">{{ animal.nome }}</div>
+                <div class="entity-card-subtitle">{{ animal.especie }} — {{ animal.raca }}</div>
+            </div>
+        </div>
+
+        <div class="entity-card-info">
+            <div class="entity-info-row">
+                <i class="bi bi-calendar3"></i>
+                <span class="entity-info-label">Idade</span>
+                <span class="entity-info-value">{{ animal.idade }}</span>
+            </div>
+            <div class="entity-info-row">
+                <i class="bi bi-person"></i>
+                <span class="entity-info-label">Dono</span>
+                <span class="entity-info-value">{{ animal.dono }}</span>
+            </div>
+            <div class="entity-info-row">
+                <i class="bi bi-tag"></i>
+                <span class="entity-info-label">Raça</span>
+                <span class="entity-info-value">{{ animal.raca }}</span>
+            </div>
+        </div>
+
+        <div class="entity-card-footer">
+            <div class="entity-card-badges">
+                {% if animal.especie == 'Cachorro' %}
+                    <span class="species-icon species-dog" style="border-radius: var(--r-full); padding: 3px 12px; font-size: 0.78rem;">
+                        <i class="bi bi-heart-pulse me-1"></i>{{ animal.especie }}
+                    </span>
+                {% elif animal.especie == 'Gato' %}
+                    <span class="species-icon species-cat" style="border-radius: var(--r-full); padding: 3px 12px; font-size: 0.78rem;">
+                        <i class="bi bi-heart me-1"></i>{{ animal.especie }}
+                    </span>
+                {% else %}
+                    <span class="species-icon species-other" style="border-radius: var(--r-full); padding: 3px 12px; font-size: 0.78rem;">
+                        <i class="bi bi-star me-1"></i>{{ animal.especie }}
+                    </span>
+                {% endif %}
+            </div>
+            <div class="entity-card-actions">
+                <a href="{{ url_for('editar_animal', id=animal.id) }}" class="btn btn-action-edit" title="Editar">
+                    <i class="bi bi-pencil me-1"></i> Editar
+                </a>
+                <a href="{{ url_for('excluir_animal', id=animal.id) }}" class="btn btn-action-delete" title="Excluir"
+                   onclick="return confirm('Tem certeza que deseja excluir o animal &quot;{{ animal.nome }}&quot;?')">
+                    <i class="bi bi-trash3 me-1"></i> Excluir
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="record-count">
+    <i class="bi bi-info-circle"></i>
+    Total de animais cadastrados: <strong>{{ animais|length }}</strong>
+</div>
+
+{% endblock %}

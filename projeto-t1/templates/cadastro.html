@@ -1,0 +1,93 @@
+<!-- ============================================================
+     cadastro.html — Cadastro split-screen premium
+     ============================================================ -->
+{% extends 'base_publica.html' %}
+
+{% block titulo %}PetShop Fatec — Cadastro{% endblock %}
+
+{% block conteudo %}
+
+<div class="auth-split">
+    <!-- Branding Panel -->
+    <div class="auth-brand-panel d-none d-md-flex">
+        <div class="auth-brand-content">
+            <div class="auth-brand-logo">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            <h2 class="auth-brand-title">PetShop Fatec</h2>
+            <p class="auth-brand-desc">
+                Crie sua conta gratuitamente e comece a gerenciar seu Pet Shop
+                com a plataforma mais moderna do mercado.
+            </p>
+        </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="auth-form-panel">
+        <div class="auth-form-container">
+            <div class="auth-form-header">
+                <div class="auth-form-icon auth-form-icon-register">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h3>Criar Nova Conta</h3>
+                <p>Preencha os dados abaixo para se cadastrar</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('cadastro') }}" id="form-cadastro">
+                <div class="mb-3">
+                    <label for="nome" class="form-label fw-semibold">
+                        <i class="bi bi-person me-1"></i> Nome Completo
+                    </label>
+                    <input type="text" class="form-control" id="nome" name="nome"
+                        placeholder="Digite seu nome completo" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">
+                        <i class="bi bi-envelope me-1"></i> E-mail
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email"
+                        placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="senha" class="form-label fw-semibold">
+                        <i class="bi bi-lock me-1"></i> Senha
+                    </label>
+                    <input type="password" class="form-control" id="senha" name="senha"
+                        placeholder="Crie uma senha segura" required>
+                    <div class="strength-bar-container">
+                        <div id="barra-forca" class="strength-bar" style="width: 0%;"></div>
+                    </div>
+                    <div id="texto-forca" class="strength-text"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirmar_senha" class="form-label fw-semibold">
+                        <i class="bi bi-lock-fill me-1"></i> Confirmar Senha
+                    </label>
+                    <input type="password" class="form-control" id="confirmar_senha" name="confirmar_senha"
+                        placeholder="Repita a senha" required>
+                    <div id="mensagem-confirmacao" class="strength-text"></div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="bi bi-check-circle me-2"></i> Cadastrar
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4">
+                <p style="color: var(--text-muted); margin: 0;">
+                    Já tem uma conta?
+                    <a href="{{ url_for('login') }}" style="color: var(--accent-start); text-decoration: none; font-weight: 600;">
+                        Faça login aqui
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

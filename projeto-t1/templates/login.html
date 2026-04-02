@@ -1,0 +1,72 @@
+<!-- ============================================================
+     login.html — Login split-screen premium
+     ============================================================ -->
+{% extends 'base_publica.html' %}
+
+{% block titulo %}PetShop Fatec — Login{% endblock %}
+
+{% block conteudo %}
+
+<div class="auth-split">
+    <!-- Branding Panel -->
+    <div class="auth-brand-panel d-none d-md-flex">
+        <div class="auth-brand-content">
+            <div class="auth-brand-logo">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            <h2 class="auth-brand-title">PetShop Fatec</h2>
+            <p class="auth-brand-desc">
+                Gerencie seu Pet Shop com organização, eficiência e muito carinho.
+                Acesse seu painel e cuide dos seus clientes peludos!
+            </p>
+        </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="auth-form-panel">
+        <div class="auth-form-container">
+            <div class="auth-form-header">
+                <div class="auth-form-icon auth-form-icon-login">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                </div>
+                <h3>Entrar no Sistema</h3>
+                <p>Acesse sua conta para continuar</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}" id="form-login">
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">
+                        <i class="bi bi-envelope me-1"></i> E-mail
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email"
+                        placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="senha" class="form-label fw-semibold">
+                        <i class="bi bi-lock me-1"></i> Senha
+                    </label>
+                    <input type="password" class="form-control" id="senha" name="senha"
+                        placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-accent btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Entrar
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4">
+                <p style="color: var(--text-muted); margin: 0;">
+                    Não tem uma conta?
+                    <a href="{{ url_for('cadastro') }}" style="color: var(--accent-start); text-decoration: none; font-weight: 600;">
+                        Cadastre-se aqui
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

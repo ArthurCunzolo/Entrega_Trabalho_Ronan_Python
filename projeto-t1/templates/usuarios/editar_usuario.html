@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block titulo %}PetShop Fatec — Editar Usuário{% endblock %}
+
+{% block conteudo %}
+
+<div class="page-header">
+    <h2>
+        <i class="bi bi-pencil-square" style="color: var(--accent-start);"></i> Editar Usuário
+    </h2>
+    <a href="{{ url_for('listar_usuarios') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+</div>
+
+<div class="card card-form shadow-sm border-0">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('editar_usuario', id=usuario.id) }}" enctype="multipart/form-data" id="form-editar">
+            <div class="row">
+                <div class="col-md-12 mb-4 text-center">
+                    <div class="foto-upload-area">
+                        <div class="foto-preview-container" id="preview-container">
+                            {% if usuario.foto %}
+                                <img src="{{ url_for('static', filename='uploads/' + usuario.foto) }}" alt="Foto" class="foto-preview" id="foto-preview">
+                            {% else %}
+                                <div class="foto-placeholder" id="foto-placeholder">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>Sem foto</span>
+                                </div>
+                                <img src="" alt="Foto" class="foto-preview d-none" id="foto-preview">
+                            {% endif %}
+                        </div>
+                        <label for="foto" class="btn btn-outline-primary btn-sm mt-2">
+                            <i class="bi bi-camera me-1"></i> Alterar Foto
+                        </label>
+                        <input type="file" class="d-none" id="foto" name="foto" accept="image/*" onchange="previewFoto(this)">
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="nome" class="form-label fw-semibold">
+                        <i class="bi bi-person me-1"></i> Nome Completo
+                    </label>
+                    <input type="text" class="form-control" id="nome" name="nome"
+                           value="{{ usuario.nome }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label fw-semibold">
+                        <i class="bi bi-envelope me-1"></i> E-mail
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email"
+                           value="{{ usuario.email }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="perfil" class="form-label fw-semibold">
+                        <i class="bi bi-shield-check me-1"></i> Perfil
+                    </label>
+                    <select class="form-select" id="perfil" name="perfil" required>
+                        <option value="Administrador" {% if usuario.perfil == 'Administrador' %}selected{% endif %}>Administrador</option>
+                        <option value="Funcionário" {% if usuario.perfil == 'Funcionário' %}selected{% endif %}>Funcionário</option>
+                        <option value="Veterinário" {% if usuario.perfil == 'Veterinário' %}selected{% endif %}>Veterinário</option>
+                        <option value="Atendente" {% if usuario.perfil == 'Atendente' %}selected{% endif %}>Atendente</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="status" class="form-label fw-semibold">
+                        <i class="bi bi-toggle-on me-1"></i> Status
+                    </label>
+                    <select class="form-select" id="status" name="status" required>
+                        <option value="Ativo" {% if usuario.status == 'Ativo' %}selected{% endif %}>Ativo</option>
+                        <option value="Inativo" {% if usuario.status == 'Inativo' %}selected{% endif %}>Inativo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary-custom">
+                    <i class="bi bi-check-circle me-1"></i> Salvar Alterações
+                </button>
+                <a href="{{ url_for('listar_usuarios') }}" class="btn btn-secondary">
+                    <i class="bi bi-x-circle me-1"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function previewFoto(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var preview = document.getElementById('foto-preview');
+            var placeholder = document.getElementById('foto-placeholder');
+            preview.src = e.target.result;
+            preview.classList.remove('d-none');
+            if (placeholder) placeholder.classList.add('d-none');
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+{% endblock %}

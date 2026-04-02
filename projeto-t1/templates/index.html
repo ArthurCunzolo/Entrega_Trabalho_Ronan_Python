@@ -1,0 +1,168 @@
+<!-- ============================================================
+     index.html — Landing page com hero dark premium
+     ============================================================ -->
+{% extends 'base_publica.html' %}
+
+{% block titulo %}PetShop Fatec — Cuidando do seu melhor amigo{% endblock %}
+
+{% block conteudo %}
+
+<!-- Hero Section -->
+<section class="hero-dark text-center text-white">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="container hero-content">
+        <div class="hero-badge">
+            <i class="bi bi-stars"></i> Plataforma #1 para Pet Shops
+        </div>
+        <h1 class="hero-title">
+            Gerencie seu Pet Shop<br>
+            com <span class="gradient-text">inteligência</span>
+        </h1>
+        <p class="hero-subtitle mx-auto">
+            O sistema completo para gestão do seu Pet Shop. Cuide dos seus clientes peludos
+            com organização, eficiência e muito carinho!
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('cadastro') }}" class="btn-nav-filled" style="padding: 12px 32px; font-size: 1rem;">
+                <i class="bi bi-rocket-takeoff me-1"></i> Comece Grátis
+            </a>
+            <a href="{{ url_for('login') }}" class="btn-nav-outline" style="padding: 12px 32px; font-size: 1rem;">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Já tenho conta
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-dark">
+    <div class="container">
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Pets Atendidos</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Clientes Felizes</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Serviços</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">5<i class="bi bi-star-fill" style="font-size: 1.5rem; -webkit-text-fill-color: hsl(42, 100%, 60%);"></i></div>
+                    <div class="stat-label">Avaliação</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5" style="background: var(--bg-deepest);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title mb-2">
+                <i class="bi bi-stars me-2" style="color: var(--accent-start);"></i>
+                Nossas Funcionalidades
+            </h2>
+            <p class="section-subtitle">
+                Tudo o que você precisa para gerenciar seu Pet Shop em um só lugar.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card h-100 text-center animate-card">
+                    <div class="feature-icon feature-icon-cyan mx-auto">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5>Gestão de Usuários</h5>
+                    <p>Cadastre e gerencie os funcionários e administradores do seu Pet Shop
+                        com controle de perfis e status.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 text-center animate-card">
+                    <div class="feature-icon feature-icon-purple mx-auto">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h5>Cadastro de Animais</h5>
+                    <p>Registre todos os animais atendidos com informações detalhadas
+                        como espécie, raça, idade e dono responsável.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 text-center animate-card">
+                    <div class="feature-icon feature-icon-pink mx-auto">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                    </div>
+                    <h5>Catálogo de Serviços</h5>
+                    <p>Organize banhos, tosas, consultas veterinárias, vacinação
+                        e muito mais com preços e durações definidos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Differentials -->
+<section class="py-5" style="background: var(--bg-deep);">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            <i class="bi bi-trophy-fill me-2" style="color: var(--warning);"></i>
+            Por que escolher o PetShop Fatec?
+        </h2>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="diff-item">
+                    <div class="diff-icon" style="background: var(--success-soft);">
+                        <i class="bi bi-shield-check" style="color: var(--success);"></i>
+                    </div>
+                    <h6>Seguro</h6>
+                    <p>Seus dados protegidos com login seguro</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="diff-item">
+                    <div class="diff-icon" style="background: hsla(185, 100%, 55%, 0.1);">
+                        <i class="bi bi-lightning-charge-fill" style="color: var(--accent-start);"></i>
+                    </div>
+                    <h6>Rápido</h6>
+                    <p>Interface ágil e responsiva</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="diff-item">
+                    <div class="diff-icon" style="background: hsla(260, 100%, 68%, 0.1);">
+                        <i class="bi bi-phone-fill" style="color: var(--accent-mid);"></i>
+                    </div>
+                    <h6>Responsivo</h6>
+                    <p>Funciona em qualquer dispositivo</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="diff-item">
+                    <div class="diff-icon" style="background: hsla(330, 100%, 65%, 0.1);">
+                        <i class="bi bi-hand-thumbs-up-fill" style="color: var(--accent-end);"></i>
+                    </div>
+                    <h6>Fácil de usar</h6>
+                    <p>Intuitivo para toda a equipe</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
